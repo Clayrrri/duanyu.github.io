@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>段煜的空间 | 我和狗狗的日常</title>
+  <meta name="description" content="欢迎来到段煜的空间，请尽情观赏可爱的狗狗们吧。" />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --fg: #e5e7eb;
+      --muted: #94a3b8;
+      --card: #111827;
+      --accent: #22d3ee;
+      --accent-2: #818cf8;
+      --ring: rgba(34,211,238,0.35);
+      --shadow: rgba(2,6,23,0.6);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(1200px 1200px at 50% -20%, #1f2943 0%, var(--bg) 55%, #0b1020 100%);
+      color: var(--fg);
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    .container { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+    .nav {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(8px);
+      background: linear-gradient(180deg, rgba(2,6,23,0.6) 0%, rgba(2,6,23,0.2) 100%);
+      border-bottom: 1px solid rgba(148,163,184,0.15);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 60px;
+    }
+    .nav .links a {
+      margin-left: 16px; padding: 8px 10px; border-radius: 8px; color: var(--muted);
+    }
+    .nav .links a:hover { color: var(--fg); background: rgba(148,163,184,0.12); }
+
+    .hero {
+      position: relative;
+      padding: 64px 0 96px;
+      overflow: hidden;
+    }
+    .hero .circle {
+      width: min(82vmin, 720px);
+      height: min(82vmin, 720px);
+      border-radius: 50%;
+      margin: 40px auto 0;
+      background: conic-gradient(from 210deg, rgba(34,211,238,0.35), rgba(129,140,248,0.35), rgba(14,165,233,0.25), rgba(34,211,238,0.35));
+      display: grid; place-items: center;
+      position: relative;
+      box-shadow: 0 30px 100px var(--shadow), inset 0 0 60px rgba(255,255,255,0.06);
+      border: 1px solid rgba(148,163,184,0.15);
+      animation: float 12s ease-in-out infinite;
+    }
+    .hero .circle::before {
+      content: "";
+      position: absolute; inset: 14px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 60% 30%, rgba(255,255,255,0.08), rgba(255,255,255,0.02) 40%, rgba(2,6,23,0.4) 70%, rgba(2,6,23,0.6) 100%);
+      filter: blur(0.2px);
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(10px); }
+    }
+    .hero .title-card {
+      position: relative;
+      text-align: center;
+      max-width: min(80%, 680px);
+      background: rgba(2,6,23,0.55);
+      padding: min(5vmin, 28px) min(6vmin, 36px);
+      border-radius: 20px;
+      border: 1px solid rgba(148,163,184,0.2);
+      box-shadow: 0 20px 60px var(--shadow);
+      backdrop-filter: blur(6px);
+    }
+    .hero h1 {
+      margin: 0 0 10px 0;
+      font-size: clamp(22px, 3.2vw + 10px, 40px);
+      line-height: 1.25;
+      letter-spacing: 0.3px;
+      background: linear-gradient(90deg, #e5e7eb, #a5b4fc, #22d3ee);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      font-size: clamp(14px, 1.2vw + 10px, 18px);
+    }
+
+    .section {
+      padding: 56px 0;
+    }
+    .section h2 {
+      font-size: clamp(20px, 2.2vw + 10px, 28px);
+      margin: 0 0 20px 0;
+      letter-spacing: 0.4px;
+    }
+    .muted { color: var(--muted); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: 18px;
+    }
+    @media (min-width: 560px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 920px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+
+    .dog-card {
+      background: linear-gradient(180deg, rgba(17,24,39,0.95) 0%, rgba(15,23,42,0.95) 100%);
+      border: 1px solid rgba(148,163,184,0.14);
+      border-radius: 16px;
+      padding: 16px;
+      display: grid;
+      grid-template-columns: 86px 1fr;
+      grid-template-rows: auto auto;
+      gap: 12px 16px;
+      align-items: center;
+      transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+      box-shadow: 0 10px 30px var(--shadow);
+    }
+    .dog-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--ring);
+      box-shadow: 0 16px 40px rgba(34,211,238,0.12), 0 10px 30px var(--shadow);
+    }
+    .avatar {
+      width: 86px; height: 86px; border-radius: 50%;
+      overflow: hidden; border: 2px solid rgba(255,255,255,0.08);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.35);
+      grid-row: 1 / span 2;
+      background: #0b1220;
+    }
+    .dog-card h3 {
+      margin: 0; font-size: 18px;
+    }
+    .dog-card p {
+      margin: 0; color: var(--muted); font-size: 14px;
+    }
+
+    .socials {
+      display: flex; flex-wrap: wrap; gap: 14px;
+    }
+    .social-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 46px; height: 46px; border-radius: 12px;
+      background: rgba(15,23,42,0.9);
+      border: 1px solid rgba(148,163,184,0.18);
+      transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+      box-shadow: 0 8px 24px var(--shadow);
+    }
+    .social-btn:hover {
+      transform: translateY(-1px) scale(1.03);
+      border-color: var(--ring);
+      box-shadow: 0 14px 32px rgba(34,211,238,0.12), 0 8px 24px var(--shadow);
+    }
+    .social-btn svg { width: 22px; height: 22px; }
+    .x { color: #e5e7eb; }
+    .github { color: #c7d2fe; }
+    .bilibili { color: #00A1D6; }
+    .weibo { color: #ff5d5b; }
+    .zhihu { color: #1772F6; }
+    .xiaohongshu { color: #ff2442; }
+
+    footer {
+      border-top: 1px solid rgba(148,163,184,0.15);
+      padding: 24px 0 40px;
+      color: var(--muted);
+      font-size: 14px;
+      text-align: center;
+      background: linear-gradient(180deg, rgba(2,6,23,0.1), rgba(2,6,23,0.3) 30%, rgba(2,6,23,0.6) 100%);
+    }
+    .copyright a { color: var(--fg); opacity: 0.9; }
+    .copyright a:hover { opacity: 1; text-decoration: underline; }
+
+    .tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(34,211,238,0.08);
+      border: 1px solid rgba(34,211,238,0.25);
+      color: #a5f3fc;
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 12px;
+    }
+  </style>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%2322d3ee'/%3E%3Ctext x='50' y='58' font-size='44' text-anchor='middle' fill='white' font-family='Segoe UI, Roboto, Arial'%3E汪%3C/text%3E%3C/svg%3E" />
+  <meta name="theme-color" content="#0f172a" />
+</head>
+<body>
+  <nav class="nav">
+    <div class="container nav-inner">
+      <div class="tag" aria-label="site-badge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3 7h7l-5.5 4 2.5 7-7-4.5L5.5 20 8 13 2 9h7z"/></svg>
+        段煜的空间
+      </div>
+      <div class="links">
+        <a href="#hero">首页</a>
+        <a href="#dogs">狗狗成员</a>
+        <a href="#social">找到我</a>
+      </div>
+    </div>
+  </nav>
+
+  <section id="hero" class="hero">
+    <div class="circle">
+      <div class="title-card">
+        <h1>欢迎来到 段煜的空间</h1>
+        <p>请尽情观赏可爱的狗狗们吧。这里记录我们的日常、笑点与小确幸。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="dogs" class="section">
+    <div class="container">
+      <h2>狗狗成员</h2>
+      <p class="muted" style="margin-top:-6px;margin-bottom:14px;">五位毛孩子，五种可爱，各有各的拿手绝活。</p>
+      <div class="grid" role="list">
+        <article class="dog-card" role="listitem">
+          <div class="avatar">
+            <img src="./images/01cwx8ewodznchsgvekyrc3732.webp" alt="可乐的头像" width="300" height="300" loading="lazy">
+          </div>
+          <h3>可乐</h3>
+          <p>开门营业型社牛。擅长摇尾迎宾，见人就笑，快乐传染源。</p>
+        </article>
+
+        <article class="dog-card" role="listitem">
+          <div class="avatar">
+            <img src="./images/01nlpboan9oggcvxlafyqf3539.webp" alt="奶茶的头像" width="302" height="302" loading="lazy">
+          </div>
+          <h3>奶茶</h3>
+          <p>行动甜甜，却爱抢镜。拍照永远站 C 位，镜头感爆棚。</p>
+        </article>
+
+        <article class="dog-card" role="listitem">
+          <div class="avatar">
+            <img src="./images/01vfhvtmqmkpcenwtfdnuo3035.webp" alt="糯米的头像" width="304" height="304" loading="lazy">
+          </div>
+          <h3>糯米</h3>
+          <p>睡觉冠军。一天三小觉，醒来就要抱抱，软萌一整天。</p>
+        </article>
+
+        <article class="dog-card" role="listitem">
+          <div class="avatar">
+            <img src="./images/01xvkxjkdhmy8aemlm28wa3731.webp" alt="团团的头像" width="306" height="306" loading="lazy">
+          </div>
+          <h3>团团</h3>
+          <p>球类天才。网球、皮球、纸团都能玩花样，接球零失误。</p>
+        </article>
+
+        <article class="dog-card" role="listitem">
+          <div class="avatar">
+            <img src="./images/OIP-C (1).jpg" alt="芝芝的头像" width="308" height="308" loading="lazy">
+          </div>
+          <h3>芝芝</h3>
+          <p>保安队长。听风识声，守护全家，夜间巡逻不含糊。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="social" class="section">
+    <div class="container">
+      <h2>找到我</h2>
+      <p class="muted" style="margin-top:-6px;margin-bottom:14px;">常出没于这些地方，欢迎来打个招呼。</p>
+      <div class="socials" aria-label="社交媒体列表">
+        <a class="social-btn xiaohongshu" href="https://xhslink.com/m/1XNhdZpDa7z" target="_blank" rel="noreferrer noopener" aria-label="小红书">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 4.5h16a1.5 1.5 0 0 1 1.5 1.5v12a1.5 1.5 0 0 1-1.5 1.5H4A1.5 1.5 0 0 1 2.5 18V6A1.5 1.5 0 0 1 4 4.5Zm3.8 4.2h1.9v2.1h2V8.7h1.9v2.1h1.9v1.8h-1.9v2.1h-1.9v-2.1h-2v2.1H7.8v-2.1H6V10.8h1.8V8.7Z"/></svg>
+        </a>
+        <a class="social-btn x" href="https://x.com/" target="_blank" rel="noreferrer noopener" aria-label="X / Twitter">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2H21l-6.47 7.39L22 22h-6.8l-4.95-6.46L4.5 22H2l6.93-7.91L2 2h6.9l4.47 5.94L18.244 2Zm-1.19 18h1.84L7.02 4h-1.9l11.93 16Z"/></svg>
+        </a>
+        <a class="social-btn github" href="https://github.com/" target="_blank" rel="noreferrer noopener" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12.24c0 5.2 3.37 9.61 8.05 11.17.59.11.81-.26.81-.58 0-.29-.01-1.06-.02-2.07-3.27.73-3.96-1.61-3.96-1.61-.54-1.4-1.34-1.77-1.34-1.77-1.1-.77.08-.76.08-.76 1.22.09 1.86 1.29 1.86 1.29 1.08 1.9 2.84 1.35 3.53 1.03.11-.8.42-1.35.76-1.66-2.61-.3-5.36-1.34-5.36-5.96 0-1.32.47-2.4 1.24-3.25-.13-.3-.54-1.52.12-3.17 0 0 1.01-.33 3.3 1.24a11.4 11.4 0 0 1 6.01 0c2.3-1.57 3.3-1.24 3.3-1.24.66 1.65.26 2.87.13 3.17.77.85 1.24 1.93 1.24 3.25 0 4.63-2.75 5.66-5.37 5.96.43.37.81 1.1.81 2.22 0 1.6-.02 2.88-.02 3.27 0 .32.21.69.82.57A11.5 11.5 0 0 0 23.5 12.24 11.5 11.5 0 0 0 12 .5Z"/></svg>
+        </a>
+        <a class="social-btn bilibili" href="https://space.bilibili.com/" target="_blank" rel="noreferrer noopener" aria-label="Bilibili">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.5 3c.6 0 1.1.2 1.5.7L10 4.6l1.1-.9c.8-.7 2-.7 2.8 0l1.1.9 1-1c.4-.5 1-.7 1.6-.7.6 0 1.1.2 1.5.7.8.8.8 2.1 0 2.9l-.6.6H5.1l-.6-.6a2 2 0 0 1 0-2.9c.4-.5.9-.7 1.5-.7Zm13.2 6c.7 0 1.3.6 1.3 1.3v7.9c0 1.2-1 2.3-2.2 2.3H4.2A2.3 2.3 0 0 1 2 18.2V10.3c0-.7.6-1.3 1.3-1.3h17.4ZM8.2 12.3c-.7 0-1.2.6-1.2 1.4v1.7c0 .8.5 1.4 1.2 1.4s1.2-.6 1.2-1.4v-1.7c0-.8-.5-1.4-1.2-1.4Zm7.6 0c-.7 0-1.2.6-1.2 1.4v1.7c0 .8.5 1.4 1.2 1.4s1.2-.6 1.2-1.4v-1.7c0-.8-.5-1.4-1.2-1.4Z"/></svg>
+        </a>
+        <a class="social-btn weibo" href="https://weibo.com/" target="_blank" rel="noreferrer noopener" aria-label="微博">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.77 4.43c.53-.53 1.38-.53 1.9 0 .53.53.53 1.38 0 1.91l-.94.95c-.35.34-.9.5-1.43.37-.5-.13-.94-.54-1.08-1.05-.16-.57.03-1.12.38-1.47l1.17-1.17Zm3.4 1.7c.53-.53 1.38-.53 1.91 0s.53 1.38 0 1.9l-1.22 1.23c-.45.45-1.17.6-1.77.43-.62-.18-1.14-.71-1.3-1.33-.16-.6 0-1.27.43-1.7l.95-.95ZM9.8 8.5c3.8 0 6.86 2.05 6.86 4.58 0 2.53-3.06 4.58-6.86 4.58s-6.86-2.05-6.86-4.58c0-2.53 3.06-4.58 6.86-4.58Zm-2.9 3.25c-1.28.2-2.17.95-2 1.7.18.77 1.4 1.25 2.7 1.05 1.28-.2 2.18-.95 2-1.7-.18-.77-1.42-1.25-2.7-1.05Zm4.5-.33c-.4.1-.66.47-.57.82.08.35.46.55.86.45.4-.1.66-.47.57-.82-.08-.35-.47-.55-.86-.45Z"/></svg>
+        </a>
+        <a class="social-btn zhihu" href="https://www.zhihu.com/people/" target="_blank" rel="noreferrer noopener" aria-label="知乎">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 4.5h8.5v2.2H6.6c.5.6 1.2 1.5 1.9 2.5l-1.9 1.3c-.4-.9-1-1.8-1.7-2.8V19.5H3V4.5Zm10 0h8v15h-8V4.5Zm5.7 10.9c-.7-1.1-1.4-2.2-2-3.2-1 1.5-2.1 3.1-3.2 4.7l-1.8-1.2c1.8-2.4 3.3-4.5 4.6-6.3-.6-1-1.2-2-1.8-3l1.8-1.2c.5 1 1 2 1.6 2.9.5-.7.9-1.3 1.3-1.9l1.8 1.1c-.7 1-1.4 2-2.2 3.1.9 1.6 1.9 3.2 3 4.9l-1.9 1.2Z"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="copyright">
+        © <span id="year"></span> 段煜的空间 · 日常与狗狗 · 图片来自 <a href="https://place.dog" target="_blank" rel="noreferrer noopener">place.dog</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    (function () {
+      const links = document.querySelectorAll('a[href^="#"]');
+      for (const a of links) {
+        a.addEventListener('click', function (e) {
+          const id = this.getAttribute('href');
+          if (!id || id === '#' || !document.querySelector(id)) return;
+          e.preventDefault();
+          document.querySelector(id).scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
+
+
